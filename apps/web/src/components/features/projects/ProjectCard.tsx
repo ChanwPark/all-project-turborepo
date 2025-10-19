@@ -6,7 +6,14 @@ import Link from 'next/link';
 
 import { Badge } from '@repo/ui/components/badge';
 import { Button } from '@repo/ui/components/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@repo/ui/components/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@repo/ui/components/card';
 import { cn } from '@repo/ui/lib/utils';
 
 export interface ProjectCardProps {
@@ -29,28 +36,29 @@ export function ProjectCard({
   featured,
 }: ProjectCardProps) {
   return (
-    <motion.div
-      whileHover={{ scale: 1.02 }}
-      transition={{ duration: 0.2 }}
-    >
+    <motion.div whileHover={{ scale: 1.02 }} transition={{ duration: 0.2 }}>
       <Card
         data-testid="project-card"
         data-featured={featured}
         className={cn(
           'h-full overflow-hidden transition-all duration-300 hover:shadow-xl',
           featured && 'border-2 border-primary'
-        )}
-      >
+        )}>
         <div className="relative aspect-video overflow-hidden bg-muted">
           <div
             data-testid="project-image"
             className={cn(
               'w-full h-full flex items-center justify-center text-6xl',
-              image.startsWith('http') ? '' : 'bg-gradient-to-br from-primary/20 to-primary/5'
-            )}
-          >
+              image.startsWith('http')
+                ? ''
+                : 'bg-gradient-to-br from-primary/20 to-primary/5'
+            )}>
             {image.startsWith('http') ? (
-              <img src={image} alt={title} className="w-full h-full object-cover" />
+              <img
+                src={image}
+                alt={title}
+                className="w-full h-full object-cover"
+              />
             ) : (
               image
             )}
@@ -81,7 +89,11 @@ export function ProjectCard({
 
         <CardFooter className="flex gap-2">
           {github && (
-            <Button variant="outline" size="sm" asChild data-testid="github-link">
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              data-testid="github-link">
               <Link href={github} target="_blank" rel="noopener noreferrer">
                 <Github className="mr-2 h-4 w-4" />
                 GitHub

@@ -6,6 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a pnpm-based Turborepo monorepo using shadcn/ui components. The project follows a workspace architecture with shared packages for UI components, hooks, API clients, modals, and configuration.
 
+
+## IMPORTANT 
+ - ALWAYS use Shadcn MCP to create UI 
+ - ALWAYS ask user for permission when implementing a plan 
+ - NEVER use emoji for design. 
+ - ALWAYS prioritize server component over client component.
+
+
 ## Essential Commands
 
 ### Development

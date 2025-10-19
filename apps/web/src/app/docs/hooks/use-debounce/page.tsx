@@ -6,7 +6,13 @@ import { useDebounce } from '@repo/hooks';
 import { TableOfContents } from '@/components/features/docs/TableOfContents';
 import { ComponentDoc } from '@/components/features/docs/ComponentDoc';
 import { Input } from '@repo/ui/components/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@repo/ui/components/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@repo/ui/components/card';
 
 const headings = [
   { id: 'installation', text: '설치', level: 2 as const },
@@ -59,7 +65,8 @@ export function SearchInput() {
   },
   {
     title: 'API 호출 최적화',
-    description: '사용자 입력마다 API를 호출하지 않고 디바운스된 값으로 호출합니다.',
+    description:
+      '사용자 입력마다 API를 호출하지 않고 디바운스된 값으로 호출합니다.',
     code: `import { useState, useEffect } from 'react';
 import useDebounce from '@repo/hooks/use-debounce';
 
@@ -139,9 +146,7 @@ function DebounceDemo() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
-          <label className="block text-sm font-medium mb-2">
-            입력 값:
-          </label>
+          <label className="block text-sm font-medium mb-2">입력 값:</label>
           <Input
             value={value}
             onChange={(e) => setValue(e.target.value)}
@@ -150,9 +155,7 @@ function DebounceDemo() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">
-            현재 값:
-          </label>
+          <label className="block text-sm font-medium mb-2">현재 값:</label>
           <div className="p-3 bg-muted rounded-md">
             <code>{value || '(비어있음)'}</code>
           </div>
@@ -161,7 +164,9 @@ function DebounceDemo() {
           <label className="block text-sm font-medium mb-2">
             디바운스된 값:
           </label>
-          <div className="p-3 bg-muted rounded-md" data-testid="debounced-value">
+          <div
+            className="p-3 bg-muted rounded-md"
+            data-testid="debounced-value">
             <code>{debouncedValue || '(비어있음)'}</code>
           </div>
         </div>
@@ -190,8 +195,7 @@ export function Example() {
     />
   );
 }`}
-        examples={examples}
-      >
+        examples={examples}>
         <div data-testid="parameters-section">
           <h2 id="parameters">Parameters</h2>
           <Card>
@@ -208,11 +212,15 @@ export function Example() {
                 <tbody>
                   {parameters.map((param) => (
                     <tr key={param.name} className="border-b last:border-0">
-                      <td className="p-4 font-mono font-semibold">{param.name}</td>
+                      <td className="p-4 font-mono font-semibold">
+                        {param.name}
+                      </td>
                       <td className="p-4 font-mono text-sm text-muted-foreground">
                         {param.type}
                       </td>
-                      <td className="p-4 font-mono text-sm">{param.default || '-'}</td>
+                      <td className="p-4 font-mono text-sm">
+                        {param.default || '-'}
+                      </td>
                       <td className="p-4">{param.description}</td>
                     </tr>
                   ))}

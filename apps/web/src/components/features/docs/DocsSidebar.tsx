@@ -20,7 +20,11 @@ interface DocsSidebarProps {
   onItemClick?: () => void;
 }
 
-export function DocsSidebar({ className, isMobile, onItemClick }: DocsSidebarProps) {
+export function DocsSidebar({
+  className,
+  isMobile,
+  onItemClick,
+}: DocsSidebarProps) {
   const pathname = usePathname();
 
   const defaultValue = DOCS_CATEGORIES.find((category) =>
@@ -30,18 +34,29 @@ export function DocsSidebar({ className, isMobile, onItemClick }: DocsSidebarPro
   return (
     <aside
       className={cn('w-full', className)}
-      data-testid={isMobile ? 'docs-sidebar-mobile' : 'docs-sidebar-desktop'}
-    >
+      data-testid={isMobile ? 'docs-sidebar-mobile' : 'docs-sidebar-desktop'}>
       <ScrollArea className="h-full px-6 py-8">
         <div data-testid="docs-sidebar" className="space-y-6">
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">문서</h4>
-          <Accordion type="single" collapsible defaultValue={defaultValue} className="w-full space-y-4">
+          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            문서
+          </h4>
+          <Accordion
+            type="single"
+            collapsible
+            defaultValue={defaultValue}
+            className="w-full space-y-4">
             {DOCS_CATEGORIES.map((category) => (
-              <AccordionItem key={category.id} value={category.id} className="border-none">
+              <AccordionItem
+                key={category.id}
+                value={category.id}
+                className="border-none">
                 <AccordionTrigger
                   className="px-3 py-2 text-sm font-semibold hover:no-underline hover:bg-accent/50 rounded-md transition-colors"
-                  data-testid={isMobile ? `mobile-category-${category.id}` : `category-${category.id}`}
-                >
+                  data-testid={
+                    isMobile
+                      ? `mobile-category-${category.id}`
+                      : `category-${category.id}`
+                  }>
                   {category.title}
                 </AccordionTrigger>
                 <AccordionContent>
@@ -58,14 +73,15 @@ export function DocsSidebar({ className, isMobile, onItemClick }: DocsSidebarPro
                           pathname === item.href
                             ? 'bg-accent text-accent-foreground font-medium'
                             : 'text-muted-foreground hover:text-foreground'
-                        )}
-                      >
-                        <ChevronRight className={cn(
-                          'h-3 w-3 transition-all duration-200',
-                          pathname === item.href
-                            ? 'opacity-100'
-                            : 'opacity-0 group-hover:opacity-60'
-                        )} />
+                        )}>
+                        <ChevronRight
+                          className={cn(
+                            'h-3 w-3 transition-all duration-200',
+                            pathname === item.href
+                              ? 'opacity-100'
+                              : 'opacity-0 group-hover:opacity-60'
+                          )}
+                        />
                         <span>{item.title}</span>
                       </Link>
                     ))}

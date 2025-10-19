@@ -35,8 +35,7 @@ export function CodeBlock({
         size="icon"
         className="absolute right-3 top-3 h-8 w-8 opacity-0 transition-opacity group-hover:opacity-100 z-10"
         onClick={handleCopy}
-        data-testid="copy-code-button"
-      >
+        data-testid="copy-code-button">
         {copied ? (
           <Check className="h-4 w-4" data-testid="copied-icon" />
         ) : (
@@ -57,10 +56,10 @@ export function CodeBlock({
           }}
           codeTagProps={{
             style: {
-              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+              fontFamily:
+                'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
             },
-          }}
-        >
+          }}>
           {code}
         </SyntaxHighlighter>
       </div>

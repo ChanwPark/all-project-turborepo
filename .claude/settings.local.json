@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm install)",
+      "Bash(pnpm build)",
+      "WebFetch(domain:linear.app)",
+      "Bash(pnpm add prismjs react-syntax-highlighter @types/react-syntax-highlighter --filter web)",
+      "Bash(pnpm --filter web typecheck)",
+      "Bash(git add apps/web/src/app/docs/page.tsx apps/web/src/app/docs/layout.tsx apps/web/src/components/features/docs/ apps/web/src/components/shared/ui/CodeBlock.tsx apps/web/package.json pnpm-lock.yaml)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: enhance docs page styling with Linear-inspired design\n\n- Install and configure Prism.js for syntax highlighting\n- Update layout to 3-column structure (sidebar, content, TOC)\n- Improve navigation focus states and transitions\n- Enhance typography with proper heading hierarchy\n- Create CodeBlock component with VS Code Dark Plus theme\n- Adjust spacing and max-widths for better readability\n\nComponents updated:\n- apps/web/src/components/shared/ui/CodeBlock.tsx (new)\n- apps/web/src/app/docs/layout.tsx\n- apps/web/src/app/docs/page.tsx\n- apps/web/src/components/features/docs/ComponentDoc.tsx\n- apps/web/src/components/features/docs/DocsSidebar.tsx\n- apps/web/src/components/features/docs/TableOfContents.tsx\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(pnpm prettier:fix)",
+      "Bash(pnpm lint:fix)",
+      "Bash(pnpm --filter web lint:fix)",
+      "Bash(git add -A)"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enabledMcpjsonServers": [
+    "shadcn",
+    "playwright",
+    "sequential-thinking",
+    "context7"
+  ]
+}

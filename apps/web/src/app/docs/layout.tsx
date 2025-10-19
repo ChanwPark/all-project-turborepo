@@ -8,7 +8,11 @@ import { Sheet, SheetContent, SheetTrigger } from '@repo/ui/components/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { DocsSidebar } from '@/components/features/docs/DocsSidebar';
 
-export default function DocsLayout({ children }: { children: React.ReactNode }) {
+export default function DocsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -39,14 +43,16 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       )}
 
       <main className="flex-1 min-w-0" data-testid="docs-content">
-        <div className="mx-auto max-w-3xl px-8 py-12">
-          {children}
-        </div>
+        <div className="mx-auto max-w-3xl px-8 py-12">{children}</div>
       </main>
 
       <aside className="hidden xl:block w-64 flex-shrink-0 border-l">
-        <div data-testid="table-of-contents" className="sticky top-16 h-[calc(100vh-4rem)] px-6 py-8">
-          <h4 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">이 페이지에서</h4>
+        <div
+          data-testid="table-of-contents"
+          className="sticky top-16 h-[calc(100vh-4rem)] px-6 py-8">
+          <h4 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            이 페이지에서
+          </h4>
           {/* TOC content will be rendered by individual doc pages */}
         </div>
       </aside>

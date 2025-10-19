@@ -55,7 +55,9 @@ test.describe('Contact Page', () => {
     await page.locator('[data-testid="name-input"]').fill('홍길동');
     await page.locator('[data-testid="email-input"]').fill('test@example.com');
     await page.locator('[data-testid="subject-input"]').fill('문의 제목');
-    await page.locator('[data-testid="message-input"]').fill('문의 내용입니다.');
+    await page
+      .locator('[data-testid="message-input"]')
+      .fill('문의 내용입니다.');
 
     const submitButton = page.locator('[data-testid="submit-button"]');
     await submitButton.click();

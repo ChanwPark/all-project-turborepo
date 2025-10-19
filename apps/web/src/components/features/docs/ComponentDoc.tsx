@@ -9,7 +9,12 @@ import {
   TableHeader,
   TableRow,
 } from '@repo/ui/components/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@repo/ui/components/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@repo/ui/components/tabs';
 import { CodeBlock } from '@/components/shared/ui/CodeBlock';
 
 export interface PropInfo {

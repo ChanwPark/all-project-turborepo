@@ -9,7 +9,13 @@ test.describe('Docs Layout', () => {
     const sidebar = page.locator('[data-testid="docs-sidebar"]');
     await expect(sidebar).toBeVisible();
 
-    const categories = ['개요', 'UI 컴포넌트', 'Hooks', 'API Client', 'Modal System'];
+    const categories = [
+      '개요',
+      'UI 컴포넌트',
+      'Hooks',
+      'API Client',
+      'Modal System',
+    ];
 
     for (const category of categories) {
       const categoryElement = sidebar.locator(`text=${category}`);
@@ -18,20 +24,28 @@ test.describe('Docs Layout', () => {
   });
 
   test('카테고리 아코디언이 열고 닫혀야 함', async ({ page }) => {
-    const uiComponentsCategory = page.locator('[data-testid="category-ui-components"]');
+    const uiComponentsCategory = page.locator(
+      '[data-testid="category-ui-components"]'
+    );
     await expect(uiComponentsCategory).toBeVisible();
 
     await uiComponentsCategory.click();
 
-    const buttonLink = page.locator('[data-testid="docs-sidebar"] >> text=Button');
+    const buttonLink = page.locator(
+      '[data-testid="docs-sidebar"] >> text=Button'
+    );
     await expect(buttonLink).toBeVisible();
   });
 
   test('문서 항목 클릭 시 해당 페이지로 이동해야 함', async ({ page }) => {
-    const uiComponentsCategory = page.locator('[data-testid="category-ui-components"]');
+    const uiComponentsCategory = page.locator(
+      '[data-testid="category-ui-components"]'
+    );
     await uiComponentsCategory.click();
 
-    const buttonLink = page.locator('[data-testid="docs-sidebar"] a[href="/docs/ui/button"]');
+    const buttonLink = page.locator(
+      '[data-testid="docs-sidebar"] a[href="/docs/ui/button"]'
+    );
     await buttonLink.click();
 
     await expect(page).toHaveURL('/docs/ui/button');
@@ -73,16 +87,22 @@ test.describe('Docs Layout - Mobile', () => {
     await expect(mobileSidebar).toBeVisible();
   });
 
-  test('모바일 사이드바에서 메뉴 항목 클릭 시 Sheet가 닫혀야 함', async ({ page }) => {
+  test('모바일 사이드바에서 메뉴 항목 클릭 시 Sheet가 닫혀야 함', async ({
+    page,
+  }) => {
     await page.goto('/docs');
 
     const menuButton = page.locator('[data-testid="docs-sidebar-toggle"]');
     await menuButton.click();
 
-    const uiComponentsCategory = page.locator('[data-testid="mobile-category-ui-components"]');
+    const uiComponentsCategory = page.locator(
+      '[data-testid="mobile-category-ui-components"]'
+    );
     await uiComponentsCategory.click();
 
-    const buttonLink = page.locator('[data-testid="docs-sidebar-mobile"] a[href="/docs/ui/button"]');
+    const buttonLink = page.locator(
+      '[data-testid="docs-sidebar-mobile"] a[href="/docs/ui/button"]'
+    );
     await buttonLink.click();
 
     const mobileSidebar = page.locator('[data-testid="docs-sidebar-mobile"]');

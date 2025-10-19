@@ -52,7 +52,9 @@ test.describe('ProjectCard Component', () => {
     const title = firstCard.locator('[data-testid="project-title"]');
     await expect(title).toBeVisible();
 
-    const description = firstCard.locator('[data-testid="project-description"]');
+    const description = firstCard.locator(
+      '[data-testid="project-description"]'
+    );
     await expect(description).toBeVisible();
 
     const tags = firstCard.locator('[data-testid="project-tag"]');
@@ -79,9 +81,11 @@ test.describe('ProjectCard Component', () => {
   });
 
   test('featured 프로젝트는 특별한 스타일이 있어야 함', async ({ page }) => {
-    const featuredCard = page.locator('[data-testid="project-card"][data-featured="true"]').first();
+    const featuredCard = page
+      .locator('[data-testid="project-card"][data-featured="true"]')
+      .first();
 
-    if (await featuredCard.count() > 0) {
+    if ((await featuredCard.count()) > 0) {
       await expect(featuredCard).toBeVisible();
 
       const classList = await featuredCard.getAttribute('class');

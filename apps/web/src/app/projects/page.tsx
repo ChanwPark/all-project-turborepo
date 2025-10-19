@@ -3,7 +3,12 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@repo/ui/components/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@repo/ui/components/tabs';
 import { ProjectCard } from '@/components/features/projects/ProjectCard';
 
 type ProjectCategory = 'all' | 'web' | 'library' | 'opensource';
@@ -12,7 +17,8 @@ const projects = [
   {
     id: 1,
     title: 'Turborepo 포트폴리오',
-    description: 'Next.js 15와 Turborepo를 활용한 모노레포 기반 포트폴리오 사이트',
+    description:
+      'Next.js 15와 Turborepo를 활용한 모노레포 기반 포트폴리오 사이트',
     image: '🚀',
     tags: ['Next.js', 'TypeScript', 'Turborepo', 'shadcn/ui'],
     category: 'web' as const,
@@ -92,9 +98,10 @@ const itemVariants = {
 export default function ProjectsPage() {
   const [category, setCategory] = useState<ProjectCategory>('all');
 
-  const filteredProjects = category === 'all'
-    ? projects
-    : projects.filter(p => p.category === category);
+  const filteredProjects =
+    category === 'all'
+      ? projects
+      : projects.filter((p) => p.category === category);
 
   return (
     <div className="container mx-auto px-4 py-16">
@@ -103,17 +110,21 @@ export default function ProjectsPage() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
+          className="text-center mb-12">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl mb-4">
             프로젝트
           </h1>
-          <p className="text-xl text-muted-foreground" data-testid="projects-subtitle">
+          <p
+            className="text-xl text-muted-foreground"
+            data-testid="projects-subtitle">
             제가 작업한 프로젝트들입니다
           </p>
         </motion.div>
 
-        <Tabs value={category} onValueChange={(v) => setCategory(v as ProjectCategory)} className="mb-12">
+        <Tabs
+          value={category}
+          onValueChange={(v) => setCategory(v as ProjectCategory)}
+          className="mb-12">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-4">
             <TabsTrigger value="all" data-testid="filter-tab-all">
               전체
@@ -136,8 +147,7 @@ export default function ProjectsPage() {
               initial="hidden"
               animate="visible"
               data-testid="projects-grid"
-              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-            >
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredProjects.map((project) => (
                 <motion.div key={project.id} variants={itemVariants}>
                   <ProjectCard {...project} />

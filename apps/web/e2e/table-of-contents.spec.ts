@@ -37,7 +37,9 @@ test.describe('TableOfContents Component', () => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
 
-    const activeTocItem = page.locator('[data-testid="toc-item"][data-active="true"]');
+    const activeTocItem = page.locator(
+      '[data-testid="toc-item"][data-active="true"]'
+    );
     const count = await activeTocItem.count();
 
     expect(count).toBeGreaterThanOrEqual(1);

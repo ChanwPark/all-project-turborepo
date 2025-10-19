@@ -46,38 +46,37 @@ export function AboutSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="grid gap-12 lg:grid-cols-2 items-center max-w-6xl mx-auto"
-        >
+          className="grid gap-12 lg:grid-cols-2 items-center max-w-6xl mx-auto">
           <motion.div variants={itemVariants} className="space-y-6">
             <h2
               data-testid="about-title"
-              className="text-3xl font-bold tracking-tight sm:text-4xl"
-            >
+              className="text-3xl font-bold tracking-tight sm:text-4xl">
               기술에 열정을 가진 개발자입니다
             </h2>
 
-            <div data-testid="about-description" className="space-y-4 text-muted-foreground">
+            <div
+              data-testid="about-description"
+              className="space-y-4 text-muted-foreground">
               <p>
-                사용자 경험을 최우선으로 생각하며, 확장 가능하고 유지보수가 쉬운 코드를
-                작성하는 것을 목표로 합니다.
+                사용자 경험을 최우선으로 생각하며, 확장 가능하고 유지보수가 쉬운
+                코드를 작성하는 것을 목표로 합니다.
               </p>
 
               <p>
-                React, Next.js, TypeScript를 주로 사용하며, 모노레포 아키텍처와 컴포넌트
-                기반 개발에 깊은 관심을 가지고 있습니다.
+                React, Next.js, TypeScript를 주로 사용하며, 모노레포 아키텍처와
+                컴포넌트 기반 개발에 깊은 관심을 가지고 있습니다.
               </p>
 
               <p>
-                끊임없이 배우고 성장하며, 팀과 함께 더 나은 제품을 만들어가는 것을
-                즐깁니다.
+                끊임없이 배우고 성장하며, 팀과 함께 더 나은 제품을 만들어가는
+                것을 즐깁니다.
               </p>
             </div>
           </motion.div>
 
           <motion.div
             variants={imageVariants}
-            className="flex justify-center lg:justify-end"
-          >
+            className="flex justify-center lg:justify-end">
             <Card className="w-full max-w-md">
               <CardContent className="p-8">
                 <div className="flex flex-col items-center space-y-6">
@@ -97,15 +96,21 @@ export function AboutSection() {
                   <div className="grid grid-cols-3 gap-4 w-full pt-4 border-t">
                     <div className="text-center">
                       <div className="text-2xl font-bold">5+</div>
-                      <div className="text-xs text-muted-foreground">프로젝트</div>
+                      <div className="text-xs text-muted-foreground">
+                        프로젝트
+                      </div>
                     </div>
                     <div className="text-center">
                       <div className="text-2xl font-bold">10+</div>
-                      <div className="text-xs text-muted-foreground">컴포넌트</div>
+                      <div className="text-xs text-muted-foreground">
+                        컴포넌트
+                      </div>
                     </div>
                     <div className="text-center">
                       <div className="text-2xl font-bold">3+</div>
-                      <div className="text-xs text-muted-foreground">년 경험</div>
+                      <div className="text-xs text-muted-foreground">
+                        년 경험
+                      </div>
                     </div>
                   </div>
                 </div>

@@ -34,8 +34,7 @@ export default function ContactPage() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
+          className="text-center mb-12">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl mb-4">
             연락하기
           </h1>
@@ -48,8 +47,7 @@ export default function ContactPage() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="grid gap-8 lg:grid-cols-2"
-        >
+          className="grid gap-8 lg:grid-cols-2">
           <motion.div variants={itemVariants}>
             <ContactForm />
           </motion.div>

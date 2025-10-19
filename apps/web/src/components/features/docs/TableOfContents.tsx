@@ -68,14 +68,10 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
     <nav
       data-testid="table-of-contents"
       className="space-y-3"
-      aria-label="Table of contents"
-    >
+      aria-label="Table of contents">
       <ul className="space-y-1 text-sm">
         {headings.map((heading) => (
-          <li
-            key={heading.id}
-            className={cn(heading.level === 3 && 'pl-4')}
-          >
+          <li key={heading.id} className={cn(heading.level === 3 && 'pl-4')}>
             <a
               href={`#${heading.id}`}
               onClick={(e) => handleClick(e, heading.id)}
@@ -87,8 +83,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                 activeId === heading.id
                   ? 'border-primary text-foreground font-medium'
                   : 'border-transparent text-muted-foreground'
-              )}
-            >
+              )}>
               {heading.text}
             </a>
           </li>

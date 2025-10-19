@@ -12,8 +12,17 @@ export const metadata: Metadata = {
     default: '개발 포트폴리오',
     template: '%s | 개발 포트폴리오',
   },
-  description: '프론트엔드 개발자의 포트폴리오 사이트입니다. Next.js, React, TypeScript를 활용한 프로젝트들을 소개합니다.',
-  keywords: ['포트폴리오', '개발자', 'Frontend', 'React', 'Next.js', 'TypeScript', 'Turborepo'],
+  description:
+    '프론트엔드 개발자의 포트폴리오 사이트입니다. Next.js, React, TypeScript를 활용한 프로젝트들을 소개합니다.',
+  keywords: [
+    '포트폴리오',
+    '개발자',
+    'Frontend',
+    'React',
+    'Next.js',
+    'TypeScript',
+    'Turborepo',
+  ],
   authors: [{ name: 'Your Name' }],
   creator: 'Your Name',
   openGraph: {

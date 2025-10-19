@@ -3,7 +3,13 @@
 import { Mail, Github, Linkedin } from 'lucide-react';
 import Link from 'next/link';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@repo/ui/components/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@repo/ui/components/card';
 
 const contactInfo = [
   {
@@ -60,8 +66,7 @@ export function ContactInfo() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   {item.value}
                 </Link>
               </CardContent>

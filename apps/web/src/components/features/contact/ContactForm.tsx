@@ -8,13 +8,22 @@ import * as z from 'zod';
 import { Button } from '@repo/ui/components/button';
 import { Input } from '@repo/ui/components/input';
 import { Textarea } from '@repo/ui/components/textarea';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@repo/ui/components/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@repo/ui/components/card';
 import { showGlobalModal } from '@repo/modal';
 import { AlertModal } from '@repo/modal';
 
 const contactSchema = z.object({
   name: z.string().min(1, '이름을 입력해주세요'),
-  email: z.string().min(1, '이메일을 입력해주세요').email('유효한 이메일 주소를 입력해주세요'),
+  email: z
+    .string()
+    .min(1, '이메일을 입력해주세요')
+    .email('유효한 이메일 주소를 입력해주세요'),
   subject: z.string().min(1, '제목을 입력해주세요'),
   message: z.string().min(10, '메시지는 최소 10자 이상 입력해주세요'),
 });
@@ -37,7 +46,7 @@ export function ContactForm() {
 
     try {
       // 실제 API 호출 대신 시뮬레이션
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
 
       await showGlobalModal(AlertModal, {
         title: '전송 완료',
@@ -59,9 +68,7 @@ export function ContactForm() {
     <Card data-testid="contact-form">
       <CardHeader>
         <CardTitle>메시지 보내기</CardTitle>
-        <CardDescription>
-          궁금하신 점이나 문의사항을 남겨주세요
-        </CardDescription>
+        <CardDescription>궁금하신 점이나 문의사항을 남겨주세요</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -77,7 +84,9 @@ export function ContactForm() {
               aria-invalid={errors.name ? 'true' : 'false'}
             />
             {errors.name && (
-              <p className="text-sm text-destructive mt-1" data-testid="field-error">
+              <p
+                className="text-sm text-destructive mt-1"
+                data-testid="field-error">
                 {errors.name.message}
               </p>
             )}
@@ -96,7 +105,9 @@ export function ContactForm() {
               aria-invalid={errors.email ? 'true' : 'false'}
             />
             {errors.email && (
-              <p className="text-sm text-destructive mt-1" data-testid="field-error">
+              <p
+                className="text-sm text-destructive mt-1"
+                data-testid="field-error">
                 {errors.email.message}
               </p>
             )}
@@ -114,7 +125,9 @@ export function ContactForm() {
               aria-invalid={errors.subject ? 'true' : 'false'}
             />
             {errors.subject && (
-              <p className="text-sm text-destructive mt-1" data-testid="field-error">
+              <p
+                className="text-sm text-destructive mt-1"
+                data-testid="field-error">
                 {errors.subject.message}
               </p>
             )}
@@ -133,7 +146,9 @@ export function ContactForm() {
               aria-invalid={errors.message ? 'true' : 'false'}
             />
             {errors.message && (
-              <p className="text-sm text-destructive mt-1" data-testid="field-error">
+              <p
+                className="text-sm text-destructive mt-1"
+                data-testid="field-error">
                 {errors.message.message}
               </p>
             )}
@@ -143,8 +158,7 @@ export function ContactForm() {
             type="submit"
             data-testid="submit-button"
             className="w-full"
-            disabled={isLoading}
-          >
+            disabled={isLoading}>
             {isLoading ? '전송 중...' : '메시지 전송'}
           </Button>
         </form>

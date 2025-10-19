@@ -3,7 +3,13 @@
 import { motion } from 'framer-motion';
 import { Code2, Boxes, Zap, type LucideIcon } from 'lucide-react';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@repo/ui/components/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@repo/ui/components/card';
 
 interface ExpertiseItem {
   icon: LucideIcon;
@@ -60,12 +66,10 @@ export function ExpertiseSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
+            className="text-center mb-12">
             <h2
               data-testid="expertise-title"
-              className="text-3xl font-bold tracking-tight sm:text-4xl mb-4"
-            >
+              className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
               전문 분야
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -78,21 +82,18 @@ export function ExpertiseSection() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-100px' }}
-            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-          >
+            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {expertiseItems.map((item, index) => {
               const Icon = item.icon;
               return (
                 <motion.div key={item.title} variants={itemVariants}>
                   <Card
                     data-testid="expertise-card"
-                    className="h-full transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                  >
+                    className="h-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
                     <CardHeader>
                       <div
                         data-testid="expertise-icon"
-                        className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-primary/50 flex items-center justify-center mb-4"
-                      >
+                        className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-primary/50 flex items-center justify-center mb-4">
                         <Icon className="h-6 w-6 text-primary-foreground" />
                       </div>
                       <CardTitle data-testid="expertise-card-title">
@@ -100,7 +101,9 @@ export function ExpertiseSection() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <CardDescription data-testid="expertise-card-description" className="text-base">
+                      <CardDescription
+                        data-testid="expertise-card-description"
+                        className="text-base">
                         {item.description}
                       </CardDescription>
                     </CardContent>

@@ -96,13 +96,17 @@ test.describe('GlobalNav - Mobile', () => {
     await expect(mobileMenu).not.toBeVisible();
   });
 
-  test('모바일 메뉴에서 메뉴 항목 클릭 시 페이지 이동해야 함', async ({ page }) => {
+  test('모바일 메뉴에서 메뉴 항목 클릭 시 페이지 이동해야 함', async ({
+    page,
+  }) => {
     await page.goto('/');
 
     const hamburgerButton = page.locator('[data-testid="mobile-menu-toggle"]');
     await hamburgerButton.click();
 
-    const projectsLink = page.locator('[data-testid="mobile-menu"] a[href="/projects"]');
+    const projectsLink = page.locator(
+      '[data-testid="mobile-menu"] a[href="/projects"]'
+    );
     await projectsLink.click();
 
     await expect(page).toHaveURL('/projects');

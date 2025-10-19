@@ -102,11 +102,15 @@ test.describe('Home Page - ExpertiseSection', () => {
     const title = firstCard.locator('[data-testid="expertise-card-title"]');
     await expect(title).toBeVisible();
 
-    const description = firstCard.locator('[data-testid="expertise-card-description"]');
+    const description = firstCard.locator(
+      '[data-testid="expertise-card-description"]'
+    );
     await expect(description).toBeVisible();
   });
 
-  test('카드에 깔끔한 코드, 컴포넌트 아키텍처, 성능 최적화가 포함되어야 함', async ({ page }) => {
+  test('카드에 깔끔한 코드, 컴포넌트 아키텍처, 성능 최적화가 포함되어야 함', async ({
+    page,
+  }) => {
     const cards = page.locator('[data-testid="expertise-card"]');
 
     const cardTexts = await cards.allTextContents();
