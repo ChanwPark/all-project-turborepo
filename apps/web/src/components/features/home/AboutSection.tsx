@@ -1,9 +1,9 @@
 'use client';
 
-import { motion } from 'framer-motion';
 
 import { Avatar, AvatarFallback } from '@repo/ui/components/avatar';
 import { Card, CardContent } from '@repo/ui/components/card';
+import { motion } from 'framer-motion';
 
 const containerVariants = {
   hidden: { opacity: 0 },

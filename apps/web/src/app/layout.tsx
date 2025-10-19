@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import '@workspace/ui/globals.css';
 import { Providers } from '@/components/providers';
 import { GlobalNav } from '@/components/shared/layout/GlobalNav';
+
 import { OpendModals } from '@repo/modal';
 
 export const metadata: Metadata = {

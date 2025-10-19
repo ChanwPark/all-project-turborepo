@@ -1,11 +1,5 @@
 'use client';
 
-import { Code2, Menu, Moon, Sun, X } from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
-
 import { Button } from '@repo/ui/components/button';
 import {
   NavigationMenu,
@@ -14,6 +8,7 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from '@repo/ui/components/navigation-menu';
+import { Separator } from '@repo/ui/components/separator';
 import {
   Sheet,
   SheetContent,
@@ -21,8 +16,14 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@repo/ui/components/sheet';
-import { Separator } from '@repo/ui/components/separator';
 import { cn } from '@repo/ui/lib/utils';
+import { Code2, Menu, Moon, Sun, X } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
+
+
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const NAV_ITEMS = [

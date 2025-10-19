@@ -1,8 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Code2, Boxes, Zap, type LucideIcon } from 'lucide-react';
-
 import {
   Card,
   CardContent,
@@ -10,6 +7,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@repo/ui/components/card';
+import { motion } from 'framer-motion';
+import { Code2, Boxes, Zap, type LucideIcon } from 'lucide-react';
+
 
 interface ExpertiseItem {
   icon: LucideIcon;

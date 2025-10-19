@@ -1,12 +1,13 @@
 'use client';
 
+import { Button } from '@repo/ui/components/button';
+import { Sheet, SheetContent, SheetTrigger } from '@repo/ui/components/sheet';
 import { Menu } from 'lucide-react';
 import { useState } from 'react';
 
-import { Button } from '@repo/ui/components/button';
-import { Sheet, SheetContent, SheetTrigger } from '@repo/ui/components/sheet';
-import { useIsMobile } from '@/hooks/use-mobile';
+
 import { DocsSidebar } from '@/components/features/docs/DocsSidebar';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function DocsLayout({
   children,

@@ -1,8 +1,5 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { ChevronRight } from 'lucide-react';
 
 import {
   Accordion,
@@ -12,6 +9,10 @@ import {
 } from '@repo/ui/components/accordion';
 import { ScrollArea } from '@repo/ui/components/scroll-area';
 import { cn } from '@repo/ui/lib/utils';
+import { ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
 import { DOCS_CATEGORIES } from '@/lib/docs';
 
 interface DocsSidebarProps {

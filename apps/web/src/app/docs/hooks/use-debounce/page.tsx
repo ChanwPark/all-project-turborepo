@@ -1,11 +1,6 @@
 'use client';
 
-import { useState } from 'react';
 import { useDebounce } from '@repo/hooks';
-
-import { TableOfContents } from '@/components/features/docs/TableOfContents';
-import { ComponentDoc } from '@/components/features/docs/ComponentDoc';
-import { Input } from '@repo/ui/components/input';
 import {
   Card,
   CardContent,
@@ -13,6 +8,11 @@ import {
   CardHeader,
   CardTitle,
 } from '@repo/ui/components/card';
+import { Input } from '@repo/ui/components/input';
+import { useState } from 'react';
+
+import { ComponentDoc } from '@/components/features/docs/ComponentDoc';
+import { TableOfContents } from '@/components/features/docs/TableOfContents';
 
 const headings = [
   { id: 'installation', text: '설치', level: 2 as const },
@@ -175,7 +175,7 @@ function DebounceDemo() {
   );
 }
 
-export default function UseDebounceDocPage() {
+export default function UseDebounceDocumentPage() {
   return (
     <>
       <ComponentDoc
@@ -210,18 +210,18 @@ export function Example() {
                   </tr>
                 </thead>
                 <tbody>
-                  {parameters.map((param) => (
-                    <tr key={param.name} className="border-b last:border-0">
+                  {parameters.map((parameter) => (
+                    <tr key={parameter.name} className="border-b last:border-0">
                       <td className="p-4 font-mono font-semibold">
-                        {param.name}
+                        {parameter.name}
                       </td>
                       <td className="p-4 font-mono text-sm text-muted-foreground">
-                        {param.type}
+                        {parameter.type}
                       </td>
                       <td className="p-4 font-mono text-sm">
-                        {param.default || '-'}
+                        {parameter.default || '-'}
                       </td>
-                      <td className="p-4">{param.description}</td>
+                      <td className="p-4">{parameter.description}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -1,10 +1,10 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { Home, ArrowLeft } from 'lucide-react';
-
 import { Button } from '@repo/ui/components/button';
+import { motion } from 'framer-motion';
+import { Home, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
+
 
 export default function NotFound() {
   return (
@@ -40,7 +40,7 @@ export default function NotFound() {
               asChild
               variant="outline"
               size="lg"
-              onClick={() => window.history.back()}>
+              onClick={() => globalThis.history.back()}>
               <button type="button">
                 <ArrowLeft className="mr-2 h-5 w-5" />
                 이전 페이지

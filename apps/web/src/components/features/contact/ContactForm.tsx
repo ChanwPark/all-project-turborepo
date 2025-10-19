@@ -1,13 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-
+import { showGlobalModal , AlertModal } from '@repo/modal';
 import { Button } from '@repo/ui/components/button';
-import { Input } from '@repo/ui/components/input';
-import { Textarea } from '@repo/ui/components/textarea';
 import {
   Card,
   CardContent,
@@ -15,8 +10,11 @@ import {
   CardHeader,
   CardTitle,
 } from '@repo/ui/components/card';
-import { showGlobalModal } from '@repo/modal';
-import { AlertModal } from '@repo/modal';
+import { Input } from '@repo/ui/components/input';
+import { Textarea } from '@repo/ui/components/textarea';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
 
 const contactSchema = z.object({
   name: z.string().min(1, '이름을 입력해주세요'),
@@ -54,7 +52,7 @@ export function ContactForm() {
       });
 
       reset();
-    } catch (error) {
+    } catch {
       await showGlobalModal(AlertModal, {
         title: '전송 실패',
         desc: '메시지 전송에 실패했습니다. 다시 시도해주세요.',

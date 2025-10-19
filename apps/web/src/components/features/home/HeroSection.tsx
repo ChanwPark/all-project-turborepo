@@ -1,12 +1,12 @@
 'use client';
 
+import { buttonVariants } from '@repo/ui/components/button';
+import { Card, CardContent } from '@repo/ui/components/card';
+import { cn } from '@repo/ui/lib/utils';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
-import { Button, buttonVariants } from '@repo/ui/components/button';
-import { Card, CardContent } from '@repo/ui/components/card';
-import { cn } from '@repo/ui/lib/utils';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -31,11 +31,11 @@ const itemVariants = {
 
 const imageVariants = {
   hidden: { opacity: 0, scale: 0.8 },
-  visible: (i: number) => ({
+  visible: (index: number) => ({
     opacity: 1,
     scale: 1,
     transition: {
-      delay: i * 0.2,
+      delay: index * 0.2,
       duration: 0.6,
     },
   }),
@@ -97,24 +97,24 @@ export function HeroSection() {
           </div>
 
           <div data-testid="hero-image-grid" className="grid grid-cols-2 gap-4">
-            {[1, 2, 3].map((i) => (
+            {[1, 2, 3].map((index) => (
               <motion.div
-                key={i}
-                custom={i}
+                key={index}
+                custom={index}
                 variants={imageVariants}
                 initial="hidden"
                 animate="visible"
-                className={cn(i === 3 && 'col-span-2')}>
+                className={cn(index === 3 && 'col-span-2')}>
                 <Card className="overflow-hidden hover:shadow-lg transition-shadow">
                   <CardContent className="p-0">
                     <div
                       data-testid="hero-image"
                       className={cn(
                         'bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center',
-                        i === 3 ? 'h-48' : 'h-64'
+                        index === 3 ? 'h-48' : 'h-64'
                       )}>
                       <span className="text-6xl">
-                        {i === 1 ? '🚀' : i === 2 ? '⚡' : '🎨'}
+                        {index === 1 ? '🚀' : index === 2 ? '⚡' : '🎨'}
                       </span>
                     </div>
                   </CardContent>

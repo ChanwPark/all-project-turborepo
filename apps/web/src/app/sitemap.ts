@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   // Add documentation pages
-  const docRoutes = ['/docs/ui/button', '/docs/hooks/use-debounce'].map(
+  const documentRoutes = ['/docs/ui/button', '/docs/hooks/use-debounce'].map(
     (route) => ({
       url: `${baseUrl}${route}`,
       lastModified: new Date(),
@@ -22,5 +22,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...routes, ...docRoutes];
+  return [...routes, ...documentRoutes];
 }

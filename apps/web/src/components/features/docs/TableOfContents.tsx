@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { cn } from '@repo/ui/lib/utils';
+import { useEffect, useState } from 'react';
 
 export interface TocHeading {
   id: string;
@@ -9,21 +9,21 @@ export interface TocHeading {
   level: 2 | 3;
 }
 
-interface TableOfContentsProps {
+interface TableOfContentsProperties {
   headings: TocHeading[];
 }
 
-export function TableOfContents({ headings }: TableOfContentsProps) {
+export function TableOfContents({ headings }: TableOfContentsProperties) {
   const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        for (const entry of entries) {
           if (entry.isIntersecting) {
             setActiveId(entry.target.id);
           }
-        });
+        }
       },
       {
         rootMargin: '-100px 0px -66%',
@@ -31,20 +31,20 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
       }
     );
 
-    headings.forEach(({ id }) => {
+    for (const { id } of headings) {
       const element = document.getElementById(id);
       if (element) {
         observer.observe(element);
       }
-    });
+    }
 
     return () => {
-      headings.forEach(({ id }) => {
+      for (const { id } of headings) {
         const element = document.getElementById(id);
         if (element) {
           observer.unobserve(element);
         }
-      });
+      }
     };
   }, [headings]);
 
@@ -56,7 +56,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
         behavior: 'smooth',
         block: 'start',
       });
-      window.history.pushState(null, '', `#${id}`);
+      globalThis.history.pushState(null, '', `#${id}`);
     }
   };
 

@@ -1,14 +1,14 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from '@repo/ui/components/tabs';
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+
 import { ProjectCard } from '@/components/features/projects/ProjectCard';
 
 type ProjectCategory = 'all' | 'web' | 'library' | 'opensource';

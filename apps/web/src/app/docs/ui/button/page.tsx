@@ -1,7 +1,7 @@
 'use client';
 
-import { TableOfContents } from '@/components/features/docs/TableOfContents';
 import { ComponentDoc } from '@/components/features/docs/ComponentDoc';
+import { TableOfContents } from '@/components/features/docs/TableOfContents';
 
 const headings = [
   { id: 'installation', text: '설치', level: 2 as const },
@@ -10,7 +10,7 @@ const headings = [
   { id: 'examples', text: '예제', level: 2 as const },
 ];
 
-const buttonProps = [
+const buttonProperties = [
   {
     name: 'variant',
     type: '"default" | "destructive" | "outline" | "secondary" | "ghost" | "link"',
@@ -102,7 +102,7 @@ export function ButtonGroup() {
   },
 ];
 
-export default function ButtonDocPage() {
+export default function ButtonDocumentPage() {
   return (
     <>
       <ComponentDoc
@@ -118,7 +118,7 @@ export function Example() {
     </Button>
   );
 }`}
-        props={buttonProps}
+        props={buttonProperties}
         examples={examples}
       />
 

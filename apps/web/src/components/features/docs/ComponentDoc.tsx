@@ -15,9 +15,10 @@ import {
   TabsList,
   TabsTrigger,
 } from '@repo/ui/components/tabs';
+
 import { CodeBlock } from '@/components/shared/ui/CodeBlock';
 
-export interface PropInfo {
+export interface PropertyInfo {
   name: string;
   type: string;
   description: string;
@@ -30,12 +31,12 @@ export interface ExampleInfo {
   description?: string;
 }
 
-interface ComponentDocProps {
+interface ComponentDocumentProperties {
   title: string;
   description: string;
   installation?: string;
   usage: string;
-  props?: PropInfo[];
+  props?: PropertyInfo[];
   examples?: ExampleInfo[];
   children?: React.ReactNode;
 }
@@ -48,7 +49,7 @@ export function ComponentDoc({
   props,
   examples,
   children,
-}: ComponentDocProps) {
+}: ComponentDocumentProperties) {
   return (
     <div className="prose dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-h1:text-4xl prose-h1:font-bold prose-h1:tracking-tight prose-h2:text-2xl prose-h2:font-semibold prose-h2:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-h3:mb-3 prose-p:text-base prose-p:leading-7 prose-p:text-muted-foreground prose-lead:text-xl prose-lead:leading-8 prose-lead:text-foreground/90">
       <h1>{title}</h1>
@@ -116,18 +117,18 @@ export function ComponentDoc({
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {props.map((prop) => (
-                    <TableRow key={prop.name}>
+                  {props.map((property) => (
+                    <TableRow key={property.name}>
                       <TableCell className="font-mono font-semibold">
-                        {prop.name}
+                        {property.name}
                       </TableCell>
                       <TableCell className="font-mono text-sm text-muted-foreground">
-                        {prop.type}
+                        {property.type}
                       </TableCell>
                       <TableCell className="font-mono text-sm">
-                        {prop.default || '-'}
+                        {property.default || '-'}
                       </TableCell>
-                      <TableCell>{prop.description}</TableCell>
+                      <TableCell>{property.description}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

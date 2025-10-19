@@ -1,17 +1,17 @@
-export interface DocItem {
+export interface DocumentItem {
   id: string;
   title: string;
   href: string;
   description?: string;
 }
 
-export interface DocCategory {
+export interface DocumentCategory {
   id: string;
   title: string;
-  items: DocItem[];
+  items: DocumentItem[];
 }
 
-export const DOCS_CATEGORIES: DocCategory[] = [
+export const DOCS_CATEGORIES: DocumentCategory[] = [
   {
     id: 'overview',
     title: '개요',
@@ -128,15 +128,15 @@ export const DOCS_CATEGORIES: DocCategory[] = [
   },
 ];
 
-export function getDocBySlug(slug: string): DocItem | undefined {
+export function getDocBySlug(slug: string): DocumentItem | undefined {
   for (const category of DOCS_CATEGORIES) {
-    const doc = category.items.find((item) => item.id === slug);
-    if (doc) return doc;
+    const document = category.items.find((item) => item.id === slug);
+    if (document) return document;
   }
   return undefined;
 }
 
-export function getDocCategory(categoryId: string): DocCategory | undefined {
+export function getDocCategory(categoryId: string): DocumentCategory | undefined {
   return DOCS_CATEGORIES.find((category) => category.id === categoryId);
 }
 

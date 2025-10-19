@@ -1,8 +1,5 @@
 'use client';
 
-import { Mail, Github, Linkedin } from 'lucide-react';
-import Link from 'next/link';
-
 import {
   Card,
   CardContent,
@@ -10,6 +7,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@repo/ui/components/card';
+import { Mail, Github, Linkedin } from 'lucide-react';
+import Link from 'next/link';
+
 
 const contactInfo = [
   {

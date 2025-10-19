@@ -1,8 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Github, ExternalLink } from 'lucide-react';
-import Link from 'next/link';
 
 import { Badge } from '@repo/ui/components/badge';
 import { Button } from '@repo/ui/components/button';
@@ -15,8 +12,11 @@ import {
   CardTitle,
 } from '@repo/ui/components/card';
 import { cn } from '@repo/ui/lib/utils';
+import { motion } from 'framer-motion';
+import { Github, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 
-export interface ProjectCardProps {
+export interface ProjectCardProperties {
   title: string;
   description: string;
   image: string;
@@ -34,7 +34,7 @@ export function ProjectCard({
   github,
   demo,
   featured,
-}: ProjectCardProps) {
+}: ProjectCardProperties) {
   return (
     <motion.div whileHover={{ scale: 1.02 }} transition={{ duration: 0.2 }}>
       <Card
