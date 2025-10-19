@@ -1,9 +1,5 @@
 'use client';
 
-import { useState } from 'react';
-import { Copy, Check } from 'lucide-react';
-
-import { Button } from '@repo/ui/components/button';
 import { Card, CardContent } from '@repo/ui/components/card';
 import {
   Table,
@@ -13,12 +9,8 @@ import {
   TableHeader,
   TableRow,
 } from '@repo/ui/components/table';
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@repo/ui/components/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@repo/ui/components/tabs';
+import { CodeBlock } from '@/components/shared/ui/CodeBlock';
 
 export interface PropInfo {
   name: string;
@@ -43,37 +35,6 @@ interface ComponentDocProps {
   children?: React.ReactNode;
 }
 
-function CodeBlock({ code, testId }: { code: string; testId?: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <div className="relative">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="absolute right-2 top-2 h-8 w-8"
-        onClick={handleCopy}
-        data-testid="copy-code-button"
-      >
-        {copied ? (
-          <Check className="h-4 w-4" data-testid="copied-icon" />
-        ) : (
-          <Copy className="h-4 w-4" />
-        )}
-      </Button>
-      <pre className="bg-muted rounded-lg p-4 overflow-x-auto">
-        <code className="text-sm">{code}</code>
-      </pre>
-    </div>
-  );
-}
-
 export function ComponentDoc({
   title,
   description,
@@ -84,7 +45,7 @@ export function ComponentDoc({
   children,
 }: ComponentDocProps) {
   return (
-    <div className="prose dark:prose-invert max-w-none">
+    <div className="prose dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-h1:text-4xl prose-h1:font-bold prose-h1:tracking-tight prose-h2:text-2xl prose-h2:font-semibold prose-h2:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-h3:mb-3 prose-p:text-base prose-p:leading-7 prose-p:text-muted-foreground prose-lead:text-xl prose-lead:leading-8 prose-lead:text-foreground/90">
       <h1>{title}</h1>
       <p className="lead" data-testid="doc-description">
         {description}
@@ -106,13 +67,25 @@ export function ComponentDoc({
               </TabsTrigger>
             </TabsList>
             <TabsContent value="pnpm">
-              <CodeBlock code={`pnpm add ${installation}`} />
+              <CodeBlock
+                code={`pnpm add ${installation}`}
+                language="bash"
+                showLineNumbers={false}
+              />
             </TabsContent>
             <TabsContent value="npm">
-              <CodeBlock code={`npm install ${installation}`} />
+              <CodeBlock
+                code={`npm install ${installation}`}
+                language="bash"
+                showLineNumbers={false}
+              />
             </TabsContent>
             <TabsContent value="yarn">
-              <CodeBlock code={`yarn add ${installation}`} />
+              <CodeBlock
+                code={`yarn add ${installation}`}
+                language="bash"
+                showLineNumbers={false}
+              />
             </TabsContent>
           </Tabs>
         </div>
@@ -120,7 +93,7 @@ export function ComponentDoc({
 
       <div data-testid="usage-section">
         <h2 id="usage">사용법</h2>
-        <CodeBlock code={usage} />
+        <CodeBlock code={usage} language="tsx" />
       </div>
 
       {props && props.length > 0 && (
@@ -173,7 +146,7 @@ export function ComponentDoc({
             {examples.map((example) => (
               <TabsContent key={example.title} value={example.title}>
                 {example.description && <p>{example.description}</p>}
-                <CodeBlock code={example.code} />
+                <CodeBlock code={example.code} language="tsx" />
               </TabsContent>
             ))}
           </Tabs>

@@ -67,11 +67,10 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
   return (
     <nav
       data-testid="table-of-contents"
-      className="sticky top-20 space-y-2"
+      className="space-y-3"
       aria-label="Table of contents"
     >
-      <h4 className="mb-4 text-sm font-semibold">이 페이지에서</h4>
-      <ul className="space-y-2 text-sm">
+      <ul className="space-y-1 text-sm">
         {headings.map((heading) => (
           <li
             key={heading.id}
@@ -84,7 +83,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
               data-level={heading.level}
               data-active={activeId === heading.id}
               className={cn(
-                'inline-block border-l-2 pl-3 py-1 transition-colors hover:text-foreground',
+                'block border-l-2 pl-3 py-1.5 transition-all duration-200 hover:text-foreground hover:border-foreground/50',
                 activeId === heading.id
                   ? 'border-primary text-foreground font-medium'
                   : 'border-transparent text-muted-foreground'
