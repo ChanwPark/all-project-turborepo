@@ -3,7 +3,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"],
+      "@/*": ["./src/*"],
+      "@/hooks/*": ["./src/hooks/*"],
       "@repo/ui/*": ["../../packages/ui/src/*"]
     },
     "plugins": [
