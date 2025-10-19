@@ -11,7 +11,11 @@
       "Bash(pnpm prettier:fix)",
       "Bash(pnpm lint:fix)",
       "Bash(pnpm --filter web lint:fix)",
-      "Bash(git add -A)"
+      "Bash(git add -A)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nstyle: apply prettier formatting across codebase\n\n- Format all TypeScript, JavaScript, JSON, and Markdown files\n- Add prettier configuration to package.json\n- Add .prettierignore file\n- Update CLAUDE.md with project guidelines\n- Format test files and e2e specs\n- Format all component and page files\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git add apps/web/package.json)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfix: update lint scripts to use Next.js built-in linter\n\n- Change from standalone eslint to next lint\n- Fix lint:fix script to use next lint --fix\n- Resolve ENOENT error with eslint command\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git add package.json)"
     ],
     "deny": [],
     "ask": []
